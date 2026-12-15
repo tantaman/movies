@@ -1,0 +1,14 @@
+{
+  "fps": 24, "frames": 288, "delay": 18,
+  "cues": [
+    {"frame": 39, "word": "b", "contrast": 1.0},
+    {"frame": 155, "word": "a", "contrast": 1.0}
+  ],
+  "cuts": [
+    {"frame": 1, "name": "wide", "position": [0.12,-3.05,0.432], "target": [0.58,0,0.30], "lens": 47, "stop": 8},
+    {"frame": 51, "name": "box", "position": [-0.34,-0.95,0.344], "target": [-0.045,-0.05,0.075], "lens": 68, "stop": 8},
+    {"frame": 111, "name": "haru", "position": [0.62,-1.35,0.69], "target": [1.031,-0.05,0.63], "lens": 65, "stop": 5.6},
+    {"frame": 168, "name": "box", "position": [-0.34,-0.95,0.344], "target": [-0.045,-0.05,0.075], "lens": 68, "stop": 8},
+    {"frame": 220, "name": "haru", "position": [0.62,-1.35,0.69], "target": [1.031,-0.05,0.63], "lens": 65, "stop": 5.6}
+  ]
+}

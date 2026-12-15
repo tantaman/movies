@@ -1,0 +1,12 @@
+{
+  "fps": 24, "frames": 384, "size": [1280, 720], "samples": 24,
+  "board": "board.swift", "scene": "square.py", "sound": "box.py",
+  "states": ["dark", "green", "red"],
+  "cues": [
+    {"frame": 24,  "word": "a", "reply": "green"},
+    {"frame": 96,  "word": "b", "reply": "red"},
+    {"frame": 168, "word": "a"},
+    {"frame": 240, "word": "b"}
+  ],
+  "delay": 16, "hold": 11
+}

@@ -1,0 +1,12 @@
+{
+  "speech": {
+    "model_id": "eleven_multilingual_v2",
+    "text": "The box came to the village the year before Haru was born, carried in a lacquered chest by a monk who said only that it was a gift and that no one owed it anything."
+  },
+  "music": {
+    "model_id": "music_v1",
+    "prompt": "A quiet, intimate chamber score for a rural courtyard at first light. A single bowed viola harmonic, very soft felt piano and the air of a small wooden room. Leave long gaps between gestures. No percussion, no dramatic rise. End unresolved, with the natural decay of the strings.",
+    "music_length_ms": 16000,
+    "force_instrumental": true
+  }
+}

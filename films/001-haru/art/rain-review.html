@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Haru · The box at dusk</title>
+<style>
+:root{color-scheme:dark;--warm:#d9b284;--ink:#efe9e0;--line:#484742}
+body{background:#131514;color:var(--ink);font:15px/1.5 system-ui;margin:0 auto;padding:24px clamp(12px,4vw,66px);max-width:1350px}
+header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:12px 0 22px;border-top:1px solid var(--line)}
+small,button{font:500 12px system-ui;letter-spacing:.11em;text-transform:uppercase}
+small,a{color:var(--warm)}
+h1{margin:3px 0 0;font:normal clamp(25px,4vw,46px) Georgia,serif}
+button{background:none;color:#d0cbc5;border:1px solid var(--line);padding:.85em 1em;border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:#181818}
+figure{margin:0;aspect-ratio:16/9;position:relative;overflow:hidden;--split:50%;background:#202322}
+img,video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#target{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+#rule{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;pointer-events:none}
+#rule:before{content:'‹  ›';white-space:pre;position:absolute;left:1px;top:50%;transform:translate(-50%,-50%);color:black;background:#faf9f3;border-radius:50%;padding:6px 10px;font-size:17px}
+input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+figure:focus-within{outline:2px solid var(--warm)}
+footer{font-size:14px;color:#bebab4;padding:16px 0}
+@media(max-width:600px){nav{gap:5px}button{padding:.7em;font-size:10px}}
+</style>
+<header><div><small>Haru &nbsp; / &nbsp; Material study 01</small><h1>The box at dusk</h1></div>
+<nav aria-label="View"><button aria-pressed="true">Compare</button><button>Insert</button><button>Reverse</button><button>Motion</button></nav></header>
+<figure>
+<img id="render" src="../../../renders/001-haru/rain/insert.png" alt="Blender Cycles render">
+<img id="target" src="dusk/box.png" alt="Concept still">
+<div id="rule"></div>
+<input aria-label="Amount of concept still shown" type="range" min="0" max="100" value="50">
+<video hidden controls muted loop playsinline src="../../../renders/001-haru/rain/approach.mp4"></video>
+</figure>
+<footer><span id="note">Drag to compare the original concept on the left with Blender on the right.</span>
+<a href="../../../renders/001-haru/rain/rain.blend">Blender scene</a></footer>
+<script>
+const range=document.querySelector('input'),stage=document.querySelector('figure'),video=document.querySelector('video');
+const controls=[...document.querySelectorAll('button')];
+const notes=[document.querySelector('#note').textContent,'Cycles · 85 mm · f/11 · 1920 × 1080','Cycles · 81 mm · f/8.5 · 1920 × 1080','Camera test · 72 frames · 24 fps · 960 × 540'];
+range.oninput=()=>stage.style.setProperty('--split',range.value+'%');
+controls.forEach((button,index)=>button.onclick=()=>{
+ controls.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+ for(const el of [range,document.querySelector('#target'),document.querySelector('#rule')])el.hidden=index!==0;
+ document.querySelector('#render').src='../../../renders/001-haru/rain/'+(index===2?'reverse':'insert')+'.png';
+ video.hidden=index!==3;
+ if(video.hidden)video.pause();else video.play();
+ document.querySelector('#note').textContent=notes[index];
+});
+</script>
+</html>

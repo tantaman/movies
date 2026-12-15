@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.blend[0-9]*
+/renders/
+/.cache/
+/.venv/
+
+.env
+.env.*
+!.env.example

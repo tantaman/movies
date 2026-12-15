@@ -1,0 +1,28 @@
+{
+  "fps": 24, "frames": 1152, "size": [1280, 720], "samples": 24,
+  "scene": "square.py", "sound": "box.py",
+  "states": ["dark", "green", "red"], "delay": 18, "hold": 12,
+  "cuts": [
+    {"frame": 1, "name": "child", "position": [-0.23,-1.54,0.18], "target": [-0.094,0,0.115], "lens": 65, "focus": "Enamel", "stop": 5.6},
+    {"frame": 201, "name": "learning", "position": [0.46,-0.78,0.22], "target": [0.055,-0.09,0.078], "lens": 82, "focus": "Enamel", "stop": 6.3},
+    {"frame": 415, "name": "certain", "position": [0,-0.61,0.085], "target": [0,-0.11,0.073], "lens": 90, "focus": "Enamel", "stop": 7.1},
+    {"frame": 671, "name": "waiting", "position": [-0.25,-0.60,0.134], "target": [-0.033,-0.11,0.084], "lens": 85, "focus": "Enamel", "stop": 5.6},
+    {"frame": 951, "name": "after", "position": [0.39,-1.06,0.294], "target": [0,0,0.078], "lens": 68, "focus": "Enamel", "stop": 6.3}
+  ],
+  "cues": [
+    {"frame": 36, "word": "a", "contrast": 0, "reply": "green"},
+    {"frame": 112, "word": "b", "contrast": 0, "reply": "red"},
+    {"frame": 167, "word": "b", "contrast": 0.14, "reply": "red"},
+    {"frame": 226, "word": "a", "contrast": 0.27, "reply": "green"},
+    {"frame": 284, "word": "b", "contrast": 0.45, "reply": "red"},
+    {"frame": 362, "word": "a", "contrast": 0.68, "reply": "green"},
+    {"frame": 428, "word": "a", "contrast": 0.86, "reply": "green"},
+    {"frame": 489, "word": "b", "contrast": 1, "reply": "red"},
+    {"frame": 563, "word": "b", "contrast": 1, "reply": "red"},
+    {"frame": 627, "word": "a", "contrast": 1, "reply": "green"},
+    {"frame": 699, "word": "b", "contrast": 1},
+    {"frame": 782, "word": "a", "contrast": 0.53},
+    {"frame": 852, "word": "a", "contrast": 0.18},
+    {"frame": 918, "word": "b", "contrast": 0.04}
+  ]
+}
