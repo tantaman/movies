@@ -1,6 +1,25 @@
-# Haru · Film 001
+# The Keeping · Haru · Film 001
 
-Working title. [Source text](story/original.md) is the reference for the adaptation.
+[Watch the film](../../renders/001-haru/master/The-Keeping.mp4) · [Timed text](../../renders/001-haru/master/transcript/The-Keeping.srt) · [Original story](story/original.md)
+
+The first cut runs 6 minutes 49½ seconds. Headphones help with the two words. The 65 shots combine generated stills, weather passes, Cycles inserts and two animated shots at dusk. Haru’s portrait model is still a study. Expect some variation between the drawn-out holds on his face and the 3D turn. The film tells the story through on-screen text and a synthesized stereo score, without spoken narration.
+
+## Build the film
+
+From the repository root on macOS with Blender 5.3, Swift with AppKit, Python 3, FFmpeg with libx264 and ffprobe, run
+
+```sh
+sh films/001-haru/cut/build.sh
+open renders/001-haru/master/The-Keeping.mp4
+```
+
+The script uses Blender’s bundled NumPy. Set BLENDER and NUMPY_PYTHON for other installation paths. Source artwork is included. The build runs offline. Outputs live under renders/001-haru and are excluded from Git. Save any hand edits elsewhere before rebuilding. Set RESHOOT=1 to replace cached Blender scenes and photography.
+
+Edit [timeline.py](cut/timeline.py) for shot lengths, words and text. Each word sets its onset in seconds, its identity (a for green, b for red) and how clearly we hear the difference. A reply starts 18 frames later and lasts 12 frames. After the summer cut the lights stay dark and the distinction gradually fades. The box falls silent before the final morning.
+
+The master folder contains a 1280 × 720, 24 fps MP4 with seven chapters, a separate text transcript, editable look.blend, and 48 kHz WAV files for ambience, music, box and mix in stems. After replacing a plate with identical timing, run `python3 films/001-haru/cut/edit.py reply --assemble` with the affected shot keys in place of reply. Run the full build for timing changes.
+
+## Early development
 
 [Opening screenplay draft](story/opening.md) · [Hearing study](../../renders/001-haru/hearing/review.mp4)
 
@@ -81,3 +100,19 @@ Both cameras photograph one procedural set. The reference image appears only in 
 Use Save As before changing a generated project by hand. Run the motion build with the insert camera active. The camera and focus distance animate. The water beads and objects stay still. The half-resolution motion test uses six samples per frame for review, so judge fine material detail on the full-resolution stills.
 
 In the Blender Outliner, isolate the numbered collections to inspect materials and scenery. The two glass materials expose emission strength for the earlier scenes. Both remain at zero during this shot. The cool highlights come from the sky.
+
+## Art review 04 · Haru at thirty-eight
+
+[Three-quarter dusk view](../../renders/001-haru/face/dusk.png) · [Front](../../renders/001-haru/face/front.png) · [Side](../../renders/001-haru/face/profile.png) · [Editable head study](../../renders/001-haru/face/haru.blend)
+
+The [dusk concept](art/dusk/haru.png) guided the identity. The [straight-on portrait](art/face/haru-38.png) was generated from that concept for texture mapping. It is packed into the Blender scene. The script constructs a head from cross sections and local facial contours, with open eyelids around separate eye surfaces. Hair, wisps, brows and stubble use curve geometry. All three cameras share this head.
+
+Use the Outliner to find **Haru • head** and the two **Gaze** objects. Small rotations work for testing sightlines. The neck, coat and load are separate staging geometry. The eyelids and lips are static. Inspect the cheek by the ear in the side camera for stretched texture, and check the lid margins whenever changing the gaze. Some shadow is present in the portrait itself. A production model will need cleaned skin maps, edge loops for expression changes and an eyelid rig.
+
+Run from the repository root with Blender 5.3. Save any manual edits under another filename before rebuilding.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b --factory-startup --python-exit-code 1 -P films/001-haru/production/face.py --
+```
+
+Append `draft single` after the double dash for a quick dusk preview. Drafts leave the full-size outputs and editable scene intact.
