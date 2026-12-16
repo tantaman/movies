@@ -1,0 +1,14 @@
+{
+  "fps": 24, "frames": 288, "delay": 18,
+  "shots": [
+    {"name": "Walk", "start": 1, "count": 108, "path": "crossing/walk_v2/frame%04d.png"},
+    {"name": "Silent lenses", "start": 109, "count": 72, "path": "rain/move/%04d.png"},
+    {"name": "Second look", "start": 181, "count": 108, "path": "crossing/reaction/frame%04d.png"}
+  ],
+  "steps": [1, 14, 28, 41, 55, 69, 86],
+  "cues": [
+    {"frame": 62, "word": "b", "contrast": 1.0},
+    {"frame": 125, "word": "a", "contrast": 1.0},
+    {"frame": 192, "word": "b", "contrast": 1.0}
+  ]
+}

@@ -1,6 +1,10 @@
 # Movies
 
-[Watch The Keeping](renders/001-haru/master/The-Keeping.mp4) · 6m 49.5s · [Build the film](films/001-haru/README.md)
+[Inspect Haru’s walk](renders/001-haru/crossing/Haru.mp4) · [Model](renders/001-haru/crossing/Haru-38.blend) · [Six views](renders/001-haru/crossing/Haru-views.png)
+
+[Watch the animated dusk crossing](renders/001-haru/crossing/Crossing.mp4) · 12s · Blender Cycles
+
+[Watch The Keeping animatic](renders/001-haru/master/The-Keeping.mp4) · 6m 49.5s · [Production notes](films/001-haru/README.md)
 
 First production · [Haru](films/001-haru/README.md) · [Original story](films/001-haru/story/original.md)
 

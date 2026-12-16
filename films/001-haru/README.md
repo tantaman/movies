@@ -1,10 +1,62 @@
 # The Keeping · Haru · Film 001
 
-[Watch the film](../../renders/001-haru/master/The-Keeping.mp4) · [Timed text](../../renders/001-haru/master/transcript/The-Keeping.srt) · [Original story](story/original.md)
+## Haru at 38
+
+[Full-body walk](../../renders/001-haru/crossing/Haru.mp4) · [Six views](../../renders/001-haru/crossing/Haru-views.png) · [Reusable Blender character](../../renders/001-haru/crossing/Haru-38.blend)
+
+Open the character file and play frames 1–108 at 24 fps. It opens on the settled pose. In another project, append the collection **Haru • 38 • cedar**. This brings in the clothed character, load and walk action. The studio lights, camera and floor stay behind. To place the whole performance, move **Haru • walk rig**. The root moves through the world.
+
+- In Pose Mode the **Fingers**, **Gaze** and **Carry** bone collections handle the grip, line of sight and bundle. Enable viewport overlays to see the bones. The body motion is baked on the other bones. Duplicate the action before editing it.
+- On **Face • forehead to mandible**, use the Blink, Brow lift, Brow pinch, Mouth corners and Lip press shape keys. The eyelash movement is timed to this walk’s blink. For another performance, retime the wet margins and lashes with the blink.
+- The walk uses seven foot contacts in [crossing.json](edit/crossing.json). Edit [crossing_motion.py](production/crossing_motion.py) for ground positions, heel and toe rotation and pelvis travel. [haru_rig.py](production/haru_rig.py) solves the arms and knees and weights the clothing. [finishing.py](production/finishing.py) adds the finger, eye and expression controls to the published character.
+
+Build from the repository root with Blender 5.3, FFmpeg and Python 3.
+
+```sh
+python3 films/001-haru/production/build_haru.py
+python3 -m unittest discover -s tests -v
+```
+
+Use `--reshoot` to replace the underlying studio walk after changing the body or timing. Publishing always rebuilds the character file and model sheet. Save manual edits under a different name. [check_haru.py](production/check_haru.py) evaluates the posed joints and feet on every frame. The tests cover contact and reach. Review the walk visually for balance, timing and intersections.
+
+For a performance reference, record a fixed three-quarter view at waist height, keeping both sandals, head and the ground visible. Start walking before entering frame, carry a soft bundle over one shoulder, then look down toward an off-camera sound and come to rest. Keep two seconds of stillness after the last step. Use a second side view if available. Match the reference’s foot contacts and shoulder movement before refining fingers or facial motion.
+
+## Dusk crossing · Blender animation study
+
+[Play the 12-second scene](../../renders/001-haru/crossing/Crossing.mp4) · [Open the Blender edit](../../renders/001-haru/crossing/crossing.blend)
+
+Haru slows when the box speaks. We stay in the square until the first reply is overdue. The second word plays over the lenses. For the third we watch his eyes. All 288 frames come from Cycles at 960 × 540 and 24 fps. The portrait uses a painted photographic skin texture on a sculpted mesh. The scene has no voiceover or score.
+
+| Frames | Project | Animation |
+| --- | --- | --- |
+| 1–108 | [Walk](../../renders/001-haru/crossing/walk_v2.blend) | Planted sandals, bent knees, a moving shoulder load, a turn and a tracking camera |
+| 109–180 | [Box](../../renders/001-haru/rain/approach.blend) | A slow camera approach with focus tracking the unlit panel |
+| 181–288 | [Reaction](../../renders/001-haru/crossing/reaction.blend) | A shift of gaze, a breath, a blink and a second look |
+
+The camera setups use separate sets. The portrait has a simplified shoulder bundle and a shallow background. The sleeves, coat hem and trousers deform with the skeleton. Cloth and hair have no independent simulation. The hand holds a fixed grip in this performance. The published character adds separate finger and gaze controls. The portrait is suited to a closed mouth and small expressions. Dialogue needs a jaw, mouth interior and lip shapes. These are the main limits on realism in this study.
+
+Run from the repository root with Blender 5.3, Python 3, FFmpeg and ffprobe.
+
+```sh
+python3 films/001-haru/production/build_crossing.py
+open renders/001-haru/crossing/Crossing.mp4
+```
+
+The build reuses complete PNG sequences and regenerates the stereo mix, Blender edit and MP4. Use `--edit-only` to require existing frames, or `--reshoot` to replace both character shots. Save manual changes under another name first. For individual poses, pass the shot name and local frames directly to Blender.
+
+```sh
+/Applications/Blender.app/Contents/MacOS/Blender -b renders/001-haru/face/haru.blend --python-exit-code 1 -P films/001-haru/production/crossing.py -- walk 14 55 90
+```
+
+[Timing](edit/crossing.json) controls the footfalls and box calls. The sequencer uses relative paths to the PNG sequences and three WAV stems. Keep the rain and crossing folders together. The Blender edit can be adjusted interactively. The command-line MP4 export reads the source timing and mix directly, so export manual changes from Blender before rebuilding.
+
+## Animatic
+
+[Watch the animatic](../../renders/001-haru/master/The-Keeping.mp4) · [Timed text](../../renders/001-haru/master/transcript/The-Keeping.srt) · [Original story](story/original.md)
 
 The first cut runs 6 minutes 49½ seconds. Headphones help with the two words. The 65 shots combine generated stills, weather passes, Cycles inserts and two animated shots at dusk. Haru’s portrait model is still a study. Expect some variation between the drawn-out holds on his face and the 3D turn. The film tells the story through on-screen text and a synthesized stereo score, without spoken narration.
 
-## Build the film
+## Build the animatic
 
 From the repository root on macOS with Blender 5.3, Swift with AppKit, Python 3, FFmpeg with libx264 and ffprobe, run
 
