@@ -20,7 +20,8 @@ draft = 'draft' in args
 rng = Random(390)
 U = rng.uniform
 scale = .000196
-photo = bpy.data.images.load(str(here.parent/'art/face/haru-38.png'))
+family = globals().get('family',False)
+photo = bpy.data.images.load(str(here.parent/'art/face'/('family.png' if family else 'haru-38.png')))
 photo.pack()
 
 def xyz(x,y,d):
@@ -131,6 +132,12 @@ def relief(x,y):
     d-=10*gauss(a,126)*gauss(y-seam,4)
     d-=10*gauss(a-122,15)*gauss(y-892,17)
     d+=9*gauss(a,94)*gauss(y-1038,55)
+    if family=='guess':
+        # A shallower orbital shelf, small bridge, fuller cheeks and softer jaw.
+        d*=.44
+        d+=9*gauss(a-230,137)*gauss(y-762,132)
+        d+=6*gauss(a,91)*gauss(y-704,56)
+        d-=9*gauss(a-55,19)*gauss(y-747,9)
     return d
 
 def depth(x,y):
@@ -145,6 +152,7 @@ def lidbounds(x):
     t=np.clip((a-154)/71,-1,1)
     cap=np.maximum(0,1-t*t)**.82
     base=532-7*t-np.sign(x)*1.25
+    if family: return base-(25 if family=="guess" else 19)*cap,base+15*cap,cap
     return base-15*cap,base+12*cap,cap
 
 def sculpt():
@@ -205,8 +213,9 @@ def eyes():
         surface('Sclera',sclera,u,530+v,z)
         for name,mat,rad,offset in [('Iris rim',edge,29,.42),('Iris',iris,26,.77),('Pupil',pupil,12,1.2)]:
             r,a=np.meshgrid(np.linspace(.05,rad,14),np.linspace(0,tau,65))
+            if family: r*=1.29 if family=='guess' else 1.13
             x=r*np.cos(a)+side*2-2
-            y=r*np.sin(a)+5
+            y=r*np.sin(a)+(0 if family else 5)
             z=np.sqrt(80**2-x*x-y*y)-.18*x*side+offset+3*gauss(r,25)-160*np.maximum(0,(x/79)**2+(y/43)**2-.78)**2
             surface(name,mat,x,530+y,z,reverse=True)
         geo.parent=head
@@ -275,7 +284,7 @@ def groom():
     dd=dd*(1-blend)-395*blend
     for i in range(n):
         thread(data,list(zip(xx[i],yy[i],dd[i])),U(.56,1.74),rng.choice([0,0,0,1,1,2,3]))
-    for j in range(380):
+    for j in range(0 if family=='guess' else 380):
         phi=U(0,tau)
         radius=U(156,212)
         line=[]
@@ -326,6 +335,7 @@ def groom():
             line.append((sign*(226+130*t+33*sin(6*t+angle)),112-194*sin(t*pi)+t*162,
                          256-202*t+58*cos(t*3+angle)))
         thread(loose,line,U(.21,.57),0)
+    if family: return
     beard=strands('Groom • facial hair')
     for kind,n in [('chin',790),('lip',590),('brow',610)]:
         x=np.array([U(-1,1) for _ in range(n)])
@@ -487,4 +497,4 @@ eyes()
 lashes()
 ears()
 groom()
-setup()
+if not family: setup()

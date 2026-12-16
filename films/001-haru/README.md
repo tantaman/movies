@@ -1,5 +1,7 @@
 # The Keeping · Haru · Film 001
 
+[Watch The Keeping](../../renders/001-haru/feature/The-Keeping.mp4) · 6m 28s · [Blender edit](../../renders/001-haru/feature/The-Keeping.blend) · [Production notes](feature/README.md)
+
 ## Haru at 38
 
 [Full-body walk](../../renders/001-haru/crossing/Haru.mp4) · [Six views](../../renders/001-haru/crossing/Haru-views.png) · [Reusable Blender character](../../renders/001-haru/crossing/Haru-38.blend)
