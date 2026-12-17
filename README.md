@@ -1,6 +1,10 @@
 # Movies
 
-[Watch The Keeping](renders/001-haru/feature/The-Keeping.mp4) · 6m 28s · [Blender edit](renders/001-haru/feature/The-Keeping.blend) · [Production notes](films/001-haru/feature/README.md)
+[Watch The Keeping](renders/001-haru/release/The-Keeping.mp4) · 6m 28s · 1080p · 24 fps
+
+[Review by shot](renders/001-haru/release/Review.html) · [Blender edit](renders/001-haru/release/The-Keeping.blend) · [Production notes](films/001-haru/feature/README.md)
+
+[Portable Blender project](renders/001-haru/release/The-Keeping-project.zip) · [Source archive](renders/001-haru/release/The-Keeping-source.zip)
 
 [Inspect Haru’s walk](renders/001-haru/crossing/Haru.mp4) · [Model](renders/001-haru/crossing/Haru-38.blend) · [Six views](renders/001-haru/crossing/Haru-views.png)
 
@@ -10,7 +14,16 @@
 
 First production · [Haru](films/001-haru/README.md) · [Original story](films/001-haru/story/original.md)
 
-## Run a shot
+## Build the film
+
+From the repository root, run the commands below. A full build renders 9,312 frames in Blender Cycles. The driver reuses completed frames and works offline with the recorded narration and music. The [production guide](films/001-haru/feature/README.md) covers prerequisites, scene edits, sound and verification.
+
+```sh
+python3 films/001-haru/feature/release.py --status
+python3 films/001-haru/feature/release.py
+```
+
+## Run the original listening test
 
 From the repository root, use Python 3.9+, Blender (tested with 5.3.1), FFmpeg with libx264, and ffprobe. No Python packages are required. Set BLENDER to the executable path if Blender is outside PATH and /Applications.
 

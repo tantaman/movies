@@ -1,10 +1,12 @@
-"""The Keeping. Editorial seconds, Blender animation on twos, delivery at 24."""
-import json
+"""Editorial seconds for both cuts. The release evaluates every frame at 24 fps."""
+import json, os
 from pathlib import Path
 HERE=Path(__file__).resolve().parent
 FILM=HERE.parent
 ROOT=FILM.parents[1]
-OUT=ROOT/'renders'/FILM.name/'feature'
+RELEASE=os.environ.get('HARU_RELEASE')=='1'
+OUT=ROOT/'renders'/FILM.name/('release' if RELEASE else 'feature')
+SIZE=(1920,1080) if RELEASE else (960,540)
 AUDIO=FILM/'sound/performance'
 LINES=json.loads((HERE/'narration.json').read_text())
 FPS=24

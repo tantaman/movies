@@ -1,9 +1,9 @@
 """Incrementally encode completed shots and report stalls or missing renders."""
 import time
-from assemble import ready,compile_shot,assemble,parts,shots,OUT
+from assemble import ready,compile_shot,assemble,parts,timeline,OUT
 from datetime import datetime
 
-pending=list(shots)
+pending=list(timeline)
 last=time.monotonic()
 while pending:
     for k in pending.copy():

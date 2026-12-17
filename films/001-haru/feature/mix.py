@@ -14,6 +14,7 @@ def read(p,channels=2):
     a=subprocess.check_output(['ffmpeg','-v','error','-i',str(p),'-ar',str(R),'-ac',str(channels),'-f','f32le','-'])
     return np.frombuffer(a,dtype='<f4').reshape(-1,channels)
 def save(name,x):
+    if not np.all(np.isfinite(x)):raise ValueError(f'Non-finite samples in {name}')
     with wave.open(str(out/(name+'.wav')),'wb') as file:
         file.setparams((2,2,R,0,'NONE',''))
         for start in range(0,N,R*10):
@@ -86,6 +87,10 @@ def speech():
     for t,_,_ in words:
         subs.append((t,t+.72,'[The box sounds]'))
     subs.sort()
+    from edit import RELEASE
+    if RELEASE:
+        from captions import finish
+        subs=finish(subs)
     (OUT/'English.srt').write_text('\n'.join(f'{i+1}\n{stamp(a)} --> {stamp(b)}\n{s}\n' for i,(a,b,s) in enumerate(subs)))
     return track
 
@@ -148,7 +153,14 @@ def foley():
     return track
 if __name__=='__main__':
     mix=bus()
-    for name,fn in [('narration',speech),('music',score),('box',signal),('ambience',foley)]:
+    from edit import RELEASE
+    stems=[('narration',speech),('music',score),('box',signal)]
+    if RELEASE:
+        import weather_sound
+        stems.extend([('ambience',weather_sound.air),('foley',weather_sound.foley)])
+    else:
+        stems.append(('ambience',foley))
+    for name,fn in stems:
         stem=fn()
         save(name,stem)
         mix+=stem

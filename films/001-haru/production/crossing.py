@@ -94,14 +94,14 @@ def reaction():
 def shoot():
     s.frame_set(1)
     s.render.filepath=str(out/take/'frame')
-    if checks:
+    if checks and checks!=['source-only']:
         for f in checks:
             s.frame_set(int(f))
             s.render.filepath=str(out/(shot+f+'.png'))
             bpy.ops.render.render(write_still=True)
     else:
         bpy.ops.wm.save_as_mainfile(filepath=str(out/(take+'.blend')))
-        bpy.ops.render.render(animation=True)
+        if not checks:bpy.ops.render.render(animation=True)
 
 if shot=='reaction':
     reaction()

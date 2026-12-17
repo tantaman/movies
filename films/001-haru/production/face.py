@@ -21,7 +21,11 @@ rng = Random(390)
 U = rng.uniform
 scale = .000196
 family = globals().get('family',False)
-photo = bpy.data.images.load(str(here.parent/'art/face'/('family.png' if family else 'haru-38.png')))
+macro = globals().get('eye_insert',False)
+young = family in ('boy','youth','son','girl')
+female = family in ('wife','bride')
+atlas_file=globals().get('atlas_file','haru-38.png')
+photo = bpy.data.images.load(str(here.parent/'art/face'/atlas_file))
 photo.pack()
 
 def xyz(x,y,d):
@@ -89,11 +93,27 @@ def profile(t,keys):
     return ys[i]+(ys[i+1]-ys[i])*v*v*(3-2*v)+span*v*(1-v)*((1-v)*m[i]-v*m[i+1])
 
 def width(y):
+    if female and not young:
+        return profile(y,[(-106,2),(-91,110),(-46,217),(33,311),(150,367),
+            (320,395),(444,387),(570,372),(680,356),(799,320),
+            (920,270),(1015,200),(1080,127),(1113,67),(1125,2)])
+    if young:
+        # One uninterrupted cheek-to-chin arc. The adult profile has a separate
+        # angular masseter and a hollow under the cheekbone.
+        cranium=profile(y,[(-106,2),(-91,110),(-46,217),(33,311),(150,367),
+                           (320,392),(444,386),(510,381),(560,380)])
+        t=np.clip((y-560)/565,0,1)
+        jaw=2+378*np.sqrt(np.maximum(0,1-t**2.34))
+        return np.where(y<560,cranium,jaw)
     return profile(y,[(-106,2),(-91,110),(-46,217),(33,311),(150,367),
         (320,395),(444,391),(550,380),(630,368),(760,331),(868,314),
         (922,294),(990,243),(1053,175),(1095,118),(1115,74),(1125,2)])
 
 def plane(y):
+    if young:
+        return profile(y,[(-106,-39),(-60,142),(24,253),(170,365),(285,411),
+            (396,431),(452,433),(515,421),(620,432),(724,439),(847,438),
+            (943,425),(1010,412),(1068,392),(1107,357),(1125,327)])
     return profile(y,[(-106,-39),(-60,142),(24,253),(170,365),(285,411),
         (396,432),(451,435),(510,417),(590,427),(661,435),(740,441),
         (807,455),(854,462),(890,461),(945,447),(970,440),(1040,459),
@@ -132,12 +152,28 @@ def relief(x,y):
     d-=10*gauss(a,126)*gauss(y-seam,4)
     d-=10*gauss(a-122,15)*gauss(y-892,17)
     d+=9*gauss(a,94)*gauss(y-1038,55)
-    if family=='guess':
-        # A shallower orbital shelf, small bridge, fuller cheeks and softer jaw.
-        d*=.44
-        d+=9*gauss(a-230,137)*gauss(y-762,132)
-        d+=6*gauss(a,91)*gauss(y-704,56)
-        d-=9*gauss(a-55,19)*gauss(y-747,9)
+    if female:
+        d*=.62
+        d+=12*gauss(a-201,130)*gauss(y-682,122)
+        d+=8*gauss(a,66)*gauss(y-702,48)
+        if family=='wife':
+            d-=7*gauss(a-91-.56*(y-760),12)*gauss(y-850,96)
+    if young:
+        # Keep the lip detail on the muzzle. Extending its horizontal seam
+        # over the full facial plane makes a ridge when the boy turns.
+        d=19*gauss(a-179,141)*gauss(y-722,169)
+        d-=13*gauss(a-155,102)*gauss(y-519,55)
+        d+=5*gauss(a-143,120)*gauss(y-435,51)
+        d+=5*gauss(a-150,78)*gauss(y-562,16)
+        d+=.50*bridge*gauss(a,54)+10*gauss(a,58)*gauss(y-702,37)
+        d+=30*gauss(a-63,33)*gauss(y-731,30)
+        d-=12*gauss(a-51,18)*gauss(y-749,10)
+        d+=4*gauss(a-17,12)*gauss(y-812,35)
+        d+=13*gauss(a,104)*gauss(y-880,84)
+        lips=10*gauss(y-seam+17,17)+13*gauss(y-seam-19,20)-5*gauss(y-seam,5)
+        d+=lips*np.exp(-(a/86)**4)
+        d-=4*gauss(a-101,14)*gauss(y-896,19)
+        d+=13*gauss(a,124)*gauss(y-1030,64)
     return d
 
 def depth(x,y):
@@ -152,7 +188,12 @@ def lidbounds(x):
     t=np.clip((a-154)/71,-1,1)
     cap=np.maximum(0,1-t*t)**.82
     base=532-7*t-np.sign(x)*1.25
-    if family: return base-(25 if family=="guess" else 19)*cap,base+15*cap,cap
+    if family:
+        lift=(27 if young else 22 if female else 19)*cap
+        # A slight difference in slope between the two lids. Round the
+        # openings toward the nasal canthi without widening either eye.
+        base-=(3.04*t+1.3*cap*cap)*cap
+        return base-lift,base+(17 if young else 15)*cap,cap
     return base-15*cap,base+12*cap,cap
 
 def sculpt():
@@ -170,14 +211,29 @@ def sculpt():
     # Convex lid surfaces surround the opening and meet the eye at both corners.
     top,bot,cap=lidbounds(x)
     dx=np.abs(x)-154
-    rim=335+np.sqrt(np.maximum(0,80**2-dx**2-(y-525)**2))-.18*dx
+    rr=80**2-dx**2-(y-525)**2
+    # At macro scale the slope at a clipped sphere's edge reads as a
+    # second lid. Blend into the orbit before the tangent goes vertical.
+    arc=np.sqrt(.5*(rr+np.hypot(rr,287))) if macro else np.sqrt(np.maximum(0,rr))
+    rim=335+arc-.18*dx
     off=np.maximum(0,np.maximum(top-y,y-bot))
     weight=gauss(off,23)*np.maximum(0,np.minimum(1,(81-abs(dx))/14))
+    if macro:
+        blend=np.clip((84-abs(dx))/23,0,1)
+        weight=gauss(off,23)*blend**2*(3-2*blend)
     d=d*(1-weight)+(rim+6)*weight
     # Smoothly fit the eyelids over the upper and lower halves of the globe.
     radius=(dx/79)**2+((y-525)/43)**2
     shell=rim+7-140*np.maximum(0,radius-.78)**2
     d=np.where(radius<1.89,.5*(d+shell+np.sqrt((d-shell)**2+5)),d)
+    if family:
+        # Fold following the upper lid, with a narrow ridge along the
+        # lower waterline. Let both subside before the temples.
+        taper=gauss(dx,63)*np.maximum(0,1-(dx/85)**6)
+        high=top-y
+        low=y-bot
+        d+=taper*(2.33*gauss(high-8,8)-3.11*gauss(high-16,3.1)
+                  +1.81*gauss(low-4.3,4)-1.03*gauss(low-9,4))
     uv=637+x
     uv-=np.sign(x)*np.maximum(0,np.abs(x)-308)*np.clip((y-710)/82,0,1)*.46
     obj=surface('Face • forehead to mandible',skin,x,y,d,uv,y)
@@ -207,13 +263,14 @@ def eyes():
         eye=geo.group('Gaze • '+str(side),xyz(154*side,525,335))
         geo.parent=eye
         # Shallow anterior cap with scleral margins extending behind the lids.
-        u,v=np.meshgrid(np.linspace(-75,75,96),np.linspace(-36,36,49))
+        u,v=np.meshgrid(np.linspace(-75,75,471 if macro else 96),np.linspace(-36,36,221 if macro else 49))
         z=np.sqrt(np.maximum(0,80**2-u*u-v*v))-.18*u*side
         z-=160*np.maximum(0,(u/79)**2+(v/43)**2-.78)**2
         surface('Sclera',sclera,u,530+v,z)
         for name,mat,rad,offset in [('Iris rim',edge,29,.42),('Iris',iris,26,.77),('Pupil',pupil,12,1.2)]:
-            r,a=np.meshgrid(np.linspace(.05,rad,14),np.linspace(0,tau,65))
-            if family: r*=1.29 if family=='guess' else 1.13
+            r,a=np.meshgrid(np.linspace(.05,rad,112 if macro else 34 if family else 14),
+                            np.linspace(0,tau,769 if macro else 321 if family else 65))
+            if family: r*=1.211 if young else 1.158 if female else 1.14
             x=r*np.cos(a)+side*2-2
             y=r*np.sin(a)+(0 if family else 5)
             z=np.sqrt(80**2-x*x-y*y)-.18*x*side+offset+3*gauss(r,25)-160*np.maximum(0,(x/79)**2+(y/43)**2-.78)**2
@@ -284,7 +341,7 @@ def groom():
     dd=dd*(1-blend)-395*blend
     for i in range(n):
         thread(data,list(zip(xx[i],yy[i],dd[i])),U(.56,1.74),rng.choice([0,0,0,1,1,2,3]))
-    for j in range(0 if family=='guess' else 380):
+    for j in range(0 if young else 380):
         phi=U(0,tau)
         radius=U(156,212)
         line=[]
@@ -335,7 +392,7 @@ def groom():
             line.append((sign*(226+130*t+33*sin(6*t+angle)),112-194*sin(t*pi)+t*162,
                          256-202*t+58*cos(t*3+angle)))
         thread(loose,line,U(.21,.57),0)
-    if family: return
+    if family and family!='scholar': return
     beard=strands('Groom • facial hair')
     for kind,n in [('chin',790),('lip',590),('brow',610)]:
         x=np.array([U(-1,1) for _ in range(n)])
@@ -353,6 +410,9 @@ def groom():
             side=1 if u>0 else -1
             dx=U(8,33)*side if kind!='chin' else U(-5,5)
             dy=U(-26,-6) if kind=='brow' else U(10,33)
+            if family=='scholar' and kind=='chin':
+                dy*=3.8
+                dx-=u*.21
             line=[(u,v,z-2),(u+dx*.46,v+dy*.38,z+3),(u+dx,v+dy,z+U(1,7))]
             thread(beard,line,U(.27,.73),rng.choice([0,0,1,2]))
 
@@ -375,10 +435,18 @@ def lashes():
         for y in [top,bot]:
             dx=abs(x)-154
             d=341+np.sqrt(np.maximum(0,80**2-dx**2-(y-525)**2))-.18*dx
+            if family:
+                d+=1.44 if y is top else 1.89
             geo.cord(rim if y is bot else black,[xyz(*p) for p in zip(x,y,d)],.00017)
             if y is top:
                 for u,v,z in zip(x,y,d):
-                    geo.cord(black,[xyz(u,v,z),xyz(u+side*2,v+3,z+7),xyz(u+side*U(3,7),v+1,z+U(9,16))],.000037)
+                    if family:
+                        # Side-swept lashes. At the outside corner they turn up.
+                        length=U(11,22)*min(1,(abs(u)-77)/55)
+                        geo.cord(black,[xyz(u,v,z),xyz(u+side*3,v+2,z+length*.77),
+                            xyz(u+side*U(5,11),v-U(.4,8),z+length)],U(.000032,.000073))
+                    else:
+                        geo.cord(black,[xyz(u,v,z),xyz(u+side*2,v+3,z+7),xyz(u+side*U(3,7),v+1,z+U(9,16))],.000037)
 
 def jacket():
     cloth=material('Work coat • indigo',(.019,.034,.058),.65,texture=42)
@@ -486,6 +554,7 @@ def setup():
             area.spaces.active.overlay.show_overlays=False
     if not draft:
         bpy.ops.wm.save_as_mainfile(filepath=str(out/'haru.blend'))
+    if 'source-only' in args:return
     for name in ['front','dusk','profile']:
         if 'single' in args and name!='dusk': continue
         scene.camera=bpy.data.objects[name]
@@ -496,5 +565,5 @@ sculpt()
 eyes()
 lashes()
 ears()
-groom()
+if family!='monk': groom()
 if not family: setup()

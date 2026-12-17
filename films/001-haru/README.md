@@ -1,12 +1,16 @@
 # The Keeping · Haru · Film 001
 
-[Watch The Keeping](../../renders/001-haru/feature/The-Keeping.mp4) · 6m 28s · [Blender edit](../../renders/001-haru/feature/The-Keeping.blend) · [Production notes](feature/README.md)
+[Watch The Keeping](../../renders/001-haru/release/The-Keeping.mp4) · 6m 28s · 1920 × 1080 · 24 fps
+
+[Screening notes](../../renders/001-haru/release/Review.html) · [Blender edit](../../renders/001-haru/release/The-Keeping.blend) · [Production guide](feature/README.md) · [Original story](story/original.md)
+
+The release is a narrated adaptation. The [prediction](../../renders/001-haru/release/Prediction.mp4) follows five-year-old Haru through the pause before the answer. The [opening](../../renders/001-haru/release/Opening.mp4) continues to the children's drawings. The remaining sections document the earlier studies that led to the film.
 
 ## Haru at 38
 
 [Full-body walk](../../renders/001-haru/crossing/Haru.mp4) · [Six views](../../renders/001-haru/crossing/Haru-views.png) · [Reusable Blender character](../../renders/001-haru/crossing/Haru-38.blend)
 
-Open the character file and play frames 1–108 at 24 fps. It opens on the settled pose. In another project, append the collection **Haru • 38 • cedar**. This brings in the clothed character, load and walk action. The studio lights, camera and floor stay behind. To place the whole performance, move **Haru • walk rig**. The root moves through the world.
+Open the character file and play frames 1–108 at 24 fps. It opens on the settled pose. In another project, append the collection **Haru • 38 • cedar**. This brings in the clothed character, load and walk action. The studio lights, camera and floor stay behind. To reposition the performance, parent every top-level object in the collection to a single Empty, keeping the transforms. Move the Empty so the rig, skinned garments and their bind positions stay together. See [posture.py](feature/posture.py) for the placement used in the fields and the final visit.
 
 - In Pose Mode the **Fingers**, **Gaze** and **Carry** bone collections handle the grip, line of sight and bundle. Enable viewport overlays to see the bones. The body motion is baked on the other bones. Duplicate the action before editing it.
 - On **Face • forehead to mandible**, use the Blink, Brow lift, Brow pinch, Mouth corners and Lip press shape keys. The eyelash movement is timed to this walk’s blink. For another performance, retime the wet margins and lashes with the blink.
@@ -111,7 +115,7 @@ The test compresses decades into sixteen seconds. In the film nobody witnesses t
 - Use worn indigo, faded persimmon, weathered timber and chipped lacquer. At dusk, let the last daylight on Haru’s face compete with the warmth of the paper screens.
 - Keep the light failure quiet. Hold the shot through the expected reply. Let Haru’s interrupted movement carry the realization.
 
-## Next production test
+## Original brief for the crossing
 
 Start with Haru at thirty-eight, carrying kindling at dusk. Compare a close view of his face and a wider view of him beside the stone against the lower-left frame of the board. Check whether his pause reads without dialogue, a change in lighting or a musical cue. Keep the exact likeness, region, period, wardrobe and prop details open for review.
 

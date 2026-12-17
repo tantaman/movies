@@ -1,15 +1,23 @@
 import sys,bpy
 from mathutils import Vector
-from edit import shots, RATE, OUT
+from edit import shots, RATE, OUT, RELEASE
 args=sys.argv[sys.argv.index('--')+1:]
 key=args[0]
-cfg=shots[key]
+if RELEASE:
+    from plan import segments
+    cfg=shots[segments[key]['beat']]
+else:
+    cfg=shots[key]
 s=bpy.context.scene
 if not s.camera:
     bpy.ops.object.camera_add()
     s.camera=bpy.context.object
 cam=s.camera
-end=s.frame_end=int(cfg['d']*RATE)
+if RELEASE:
+    from edit import FPS
+    end=s.frame_end=segments[key]['frames']*RATE//FPS
+else:
+    end=s.frame_end=int(cfg['d']*RATE)
 s.render.fps=RATE
 s.render.resolution_percentage=100
 s.render.resolution_x=960
@@ -45,6 +53,9 @@ def dolly(p,q,target,lens,stop=5.6,focus=None,finish=None):
         cam.data.dof.keyframe_insert('focus_distance',frame=f)
 
 def render():
+    if RELEASE:
+        from exposure import expose
+        return expose(key,args)
     path=OUT/key
     path.mkdir(parents=True,exist_ok=True)
     s.render.filepath=str(path/'f')

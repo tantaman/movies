@@ -56,6 +56,7 @@ for o in s.objects:
     if o.type=='MESH' and o.active_material and o.active_material.name=='Studio floor' and o.location.x>4:
         o.hide_render=True
 for i in range(6):
+    if 'source-only' in sys.argv:break
     a=-i*tau/6
     target=Vector((p.x,p.y,.027))
     cam.location=target+Vector((3*sin(a),-3*cos(a),.22))

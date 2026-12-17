@@ -1,5 +1,6 @@
 """A short 3D camera test using the saved Cycles set. Run inside Blender."""
 from pathlib import Path
+import sys
 from mathutils import Vector
 import bpy
 
@@ -28,4 +29,5 @@ for frame, pos, target in [(1,(-.351,-1.19,.453),(-.009,0,.067)),
     camera.data.dof.keyframe_insert('focus_distance',frame=frame)
 scene.frame_set(1)
 bpy.ops.wm.save_as_mainfile(filepath=str(out/'approach.blend'))
-bpy.ops.render.render(animation=True)
+if 'source-only' not in sys.argv:
+    bpy.ops.render.render(animation=True)

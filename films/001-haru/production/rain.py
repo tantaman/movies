@@ -313,6 +313,7 @@ def shoot():
     if 'draft' not in args:
         scene.render.filepath=str(out/'insert.png')
         bpy.ops.wm.save_as_mainfile(filepath=str(out/'rain.blend'))
+    if 'source-only' in args:return
     for name in ('insert','reverse'):
         if 'single' in args and name!='insert': continue
         scene.camera=bpy.data.objects[name]
